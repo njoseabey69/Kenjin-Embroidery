@@ -1,0 +1,2003 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Custom School Sweaters</title>
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: { primary: "#3b82f6", secondary: "#64748b" },
+            borderRadius: {
+              none: "0px",
+              sm: "4px",
+              DEFAULT: "8px",
+              md: "12px",
+              lg: "16px",
+              xl: "20px",
+              "2xl": "24px",
+              "3xl": "32px",
+              full: "9999px",
+              button: "8px",
+            },
+          },
+        },
+      };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css"
+    />
+    <style>
+      :where([class^="ri-"])::before { content: "\f3c2"; }
+      body {
+      font-family: 'Inter', sans-serif;
+      }
+      input[type="number"]::-webkit-inner-spin-button,
+      input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+      }
+      input[type="number"] {
+      -moz-appearance: textfield;
+      }
+      .custom-checkbox {
+      position: relative;
+      display: flex;
+      align-items: center;
+      }
+      .custom-checkbox input {
+      position: absolute;
+      opacity: 0;
+      cursor: pointer;
+      height: 0;
+      width: 0;
+      }
+      .checkmark {
+      height: 20px;
+      width: 20px;
+      background-color: #fff;
+      border: 2px solid #e5e7eb;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      }
+      .custom-checkbox input:checked ~ .checkmark {
+      background-color: #3b82f6;
+      border-color: #3b82f6;
+      }
+      .checkmark:after {
+      content: "";
+      display: none;
+      }
+      .custom-checkbox input:checked ~ .checkmark:after {
+      display: block;
+      width: 5px;
+      height: 10px;
+      border: solid white;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+      }
+      .custom-radio {
+      position: relative;
+      display: flex;
+      align-items: center;
+      }
+      .custom-radio input {
+      position: absolute;
+      opacity: 0;
+      cursor: pointer;
+      height: 0;
+      width: 0;
+      }
+      .radiomark {
+      height: 20px;
+      width: 20px;
+      background-color: #fff;
+      border: 2px solid #e5e7eb;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      }
+      .custom-radio input:checked ~ .radiomark {
+      border-color: #3b82f6;
+      }
+      .radiomark:after {
+      content: "";
+      display: none;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #3b82f6;
+      }
+      .custom-radio input:checked ~ .radiomark:after {
+      display: block;
+      }
+      .custom-switch {
+      position: relative;
+      display: inline-block;
+      width: 48px;
+      height: 24px;
+      }
+      .custom-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+      }
+      .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #e5e7eb;
+      transition: .4s;
+      border-radius: 24px;
+      }
+      .slider:before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: .4s;
+      border-radius: 50%;
+      }
+      input:checked + .slider {
+      background-color: #3b82f6;
+      }
+      input:checked + .slider:before {
+      transform: translateX(24px);
+      }
+      .custom-range {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 5px;
+      background: #e5e7eb;
+      outline: none;
+      }
+      .custom-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #3b82f6;
+      cursor: pointer;
+      }
+      .custom-range::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #3b82f6;
+      cursor: pointer;
+      border: none;
+      }
+      .custom-select {
+      position: relative;
+      display: inline-block;
+      }
+      .custom-select select {
+      display: none;
+      }
+      .select-selected {
+      background-color: white;
+      border: 1px solid #e5e7eb;
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      }
+      .select-items {
+      position: absolute;
+      background-color: white;
+      top: 100%;
+      left: 0;
+      right: 0;
+      z-index: 99;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      margin-top: 4px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+      max-height: 200px;
+      overflow-y: auto;
+      }
+      .select-hide {
+      display: none;
+      }
+      .select-items div {
+      padding: 8px 16px;
+      cursor: pointer;
+      }
+      .select-items div:hover, .same-as-selected {
+      background-color: #f3f4f6;
+      }
+      .color-option {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      cursor: pointer;
+      border: 2px solid transparent;
+      }
+      .color-option.selected {
+      border-color: #3b82f6;
+      }
+      .hero-section {
+      background-image: linear-gradient(to right, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0.9) 40%, rgba(255, 255, 255, 0) 100%), url('https://readdy.ai/api/search-image?query=A%20professional%20photoshoot%20of%20various%20high-quality%20school%20sweaters%20displayed%20on%20mannequins%20in%20a%20modern%20studio%20setting.%20The%20sweaters%20feature%20different%20school%20emblems%20and%20colors.%20The%20image%20has%20a%20clean%2C%20bright%20background%20with%20soft%20shadows%20to%20highlight%20the%20texture%20and%20details%20of%20the%20garments.%20The%20composition%20is%20balanced%20with%20sweaters%20arranged%20in%20an%20aesthetically%20pleasing%20manner.&width=1200&height=600&seq=1&orientation=landscape');
+      background-size: cover;
+      background-position: right center;
+      }
+    </style>
+  </head>
+  <body class="bg-white min-h-screen">
+    <!-- Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+      <div
+        class="container mx-auto px-4 py-4 flex items-center justify-between"
+      >
+        <div class="flex items-center">
+          <a href="#" class="font-['Pacifico'] text-2xl text-primary mr-10"
+            >logo</a
+          >
+          <nav class="hidden md:flex space-x-8">
+            <a
+              href="#"
+              class="text-gray-900 font-medium hover:text-primary transition"
+              >Home</a
+            >
+            <a
+              href="https://readdy.ai/home/5bf591a9-a610-4716-8bb7-a307098a61d4/9187658b-0e0a-432d-be5e-0efc30e4ce2d"
+              data-readdy="true"
+              class="text-gray-500 hover:text-primary transition"
+              >Collections</a
+            >
+            <a href="#" class="text-gray-500 hover:text-primary transition"
+              >Customize</a
+            >
+            <a href="#" class="text-gray-500 hover:text-primary transition"
+              >Size Guide</a
+            >
+            <a href="#" class="text-gray-500 hover:text-primary transition"
+              >Contact</a
+            >
+          </nav>
+        </div>
+        <div class="flex items-center space-x-4">
+          <div class="relative">
+            <button
+              class="w-10 h-10 flex items-center justify-center text-gray-500 hover:text-primary transition"
+            >
+              <i class="ri-search-line ri-lg"></i>
+            </button>
+          </div>
+          <div class="relative">
+            <button
+              class="w-10 h-10 flex items-center justify-center text-gray-500 hover:text-primary transition"
+            >
+              <i class="ri-user-line ri-lg"></i>
+            </button>
+          </div>
+          <div class="relative">
+            <button
+              class="w-10 h-10 flex items-center justify-center text-gray-500 hover:text-primary transition"
+            >
+              <i class="ri-shopping-cart-line ri-lg"></i>
+              <span
+                class="absolute -top-1 -right-1 bg-primary text-white text-xs w-5 h-5 flex items-center justify-center rounded-full"
+                >3</span
+              >
+            </button>
+          </div>
+          <button
+            class="md:hidden w-10 h-10 flex items-center justify-center text-gray-500"
+          >
+            <i class="ri-menu-line ri-lg"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+    <!-- Hero Section -->
+    <section class="hero-section py-20 md:py-32">
+      <div class="container mx-auto px-4 w-full">
+        <div class="max-w-xl">
+          <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+            Kenjin king of School Sweaters Embroidery
+          </h1>
+          <p class="text-lg text-gray-600 mb-8">
+            Premium quality sweaters with customizable designs, perfect for
+            school pride, teams, and special events.
+          </p>
+          <div class="flex flex-wrap gap-4">
+            <button
+              class="bg-primary text-white px-6 py-3 font-medium !rounded-button whitespace-nowrap hover:bg-blue-600 transition"
+            >
+              Make an Order Now
+            </button>
+            <button
+              class="bg-white border border-gray-300 text-gray-700 px-6 py-3 font-medium !rounded-button whitespace-nowrap hover:bg-gray-50 transition"
+            >
+              Customize
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Featured Categories -->
+    <section class="py-16 bg-gray-50">
+      <div class="container mx-auto px-4">
+        <h2 class="text-3xl font-bold text-center mb-12">Shop by Category</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div
+            class="bg-white rounded shadow-md overflow-hidden hover:shadow-lg transition"
+          >
+            <div class="h-64 overflow-hidden">
+              <img
+                src="https://readdy.ai/api/search-image?query=A%20high-quality%20crew%20neck%20school%20sweater%20in%20navy%20blue%20with%20an%20embroidered%20school%20emblem%20on%20the%20chest.%20The%20sweater%20is%20photographed%20on%20a%20plain%20white%20background%20with%20soft%20lighting%20to%20show%20texture%20details.%20The%20sweater%20appears%20warm%20and%20comfortable%20with%20ribbed%20cuffs%20and%20hem.%20The%20image%20is%20professionally%20styled%20to%20highlight%20the%20quality%20of%20the%20garment.&width=400&height=300&seq=2&orientation=landscape"
+                alt="Crew Neck Sweaters"
+                class="w-full h-full object-cover object-top"
+              />
+            </div>
+            <div class="p-6">
+              <h3 class="text-xl font-semibold mb-2">Crew Neck Sweaters</h3>
+              <p class="text-gray-600 mb-4">
+                Classic style with comfortable fit for everyday wear
+              </p>
+              <a href="#" class="text-primary font-medium flex items-center">
+                Shop Collection
+                <i class="ri-arrow-right-line ri-lg ml-2"></i>
+              </a>
+            </div>
+          </div>
+          <div
+            class="bg-white rounded shadow-md overflow-hidden hover:shadow-lg transition"
+          >
+            <div class="h-64 overflow-hidden">
+              <img
+                src="https://readdy.ai/api/search-image?query=A%20stylish%20v-neck%20school%20sweater%20in%20burgundy%20red%20with%20school%20logo%20embroidered%20on%20the%20left%20chest.%20The%20sweater%20is%20photographed%20on%20a%20clean%20white%20background%20with%20professional%20lighting%20to%20show%20the%20texture%20and%20quality%20of%20the%20fabric.%20The%20v-neck%20design%20is%20clearly%20visible%20with%20ribbed%20edges.%20The%20image%20shows%20the%20sweater%20from%20a%20slight%20angle%20to%20highlight%20its%20design%20features.&width=400&height=300&seq=3&orientation=landscape"
+                alt="V-Neck Sweaters"
+                class="w-full h-full object-cover object-top"
+              />
+            </div>
+            <div class="p-6">
+              <h3 class="text-xl font-semibold mb-2">V-Neck Sweaters</h3>
+              <p class="text-gray-600 mb-4">
+                Elegant design perfect for formal school events
+              </p>
+              <a href="#" class="text-primary font-medium flex items-center">
+                Shop Collection
+                <i class="ri-arrow-right-line ri-lg ml-2"></i>
+              </a>
+            </div>
+          </div>
+          <div
+            class="bg-white rounded shadow-md overflow-hidden hover:shadow-lg transition"
+          >
+            <div class="h-64 overflow-hidden">
+              <img
+                src="https://readdy.ai/api/search-image?query=A%20cozy%20quarter-zip%20school%20sweater%20in%20dark%20green%20with%20a%20school%20crest%20embroidered%20on%20the%20chest.%20The%20sweater%20features%20a%20standing%20collar%20and%20zipper%20at%20the%20neck.%20The%20image%20is%20taken%20on%20a%20clean%20white%20background%20with%20professional%20lighting%20to%20show%20the%20details%20and%20texture%20of%20the%20fabric.%20The%20sweater%20looks%20warm%20and%20high-quality%20with%20ribbed%20cuffs%20and%20waistband.&width=400&height=300&seq=4&orientation=landscape"
+                alt="Quarter-Zip Sweaters"
+                class="w-full h-full object-cover object-top"
+              />
+            </div>
+            <div class="p-6">
+              <h3 class="text-xl font-semibold mb-2">Quarter-Zip Sweaters</h3>
+              <p class="text-gray-600 mb-4">
+                Versatile style with added warmth and comfort
+              </p>
+              <a href="#" class="text-primary font-medium flex items-center">
+                Shop Collection
+                <i class="ri-arrow-right-line ri-lg ml-2"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Product Grid -->
+    <section class="py-16">
+      <div class="container mx-auto px-4">
+        <div class="flex flex-col md:flex-row justify-between items-start mb-8">
+          <div>
+            <h2 class="text-3xl font-bold mb-2">Best Sellers</h2>
+            <p class="text-gray-600">Our most popular school sweater designs</p>
+          </div>
+          <div class="flex items-center mt-4 md:mt-0 space-x-4">
+            <div class="relative">
+              <button
+                id="sortButton"
+                class="flex items-center border border-gray-300 rounded px-4 py-2 text-sm !rounded-button whitespace-nowrap"
+              >
+                <span>Sort by: Popular</span>
+                <i class="ri-arrow-down-s-line ri-lg ml-2"></i>
+              </button>
+              <div
+                id="sortDropdown"
+                class="hidden absolute right-0 mt-2 w-48 bg-white border border-gray-200 rounded shadow-lg z-10"
+              >
+                <div class="py-1">
+                  <a
+                    href="#"
+                    class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                    >Popular</a
+                  >
+                  <a
+                    href="#"
+                    class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                    >Price: Low to High</a
+                  >
+                  <a
+                    href="#"
+                    class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                    >Price: High to Low</a
+                  >
+                  <a
+                    href="#"
+                    class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                    >Newest</a
+                  >
+                </div>
+              </div>
+            </div>
+            <div class="relative">
+              <button
+                id="filterButton"
+                class="flex items-center border border-gray-300 rounded px-4 py-2 text-sm !rounded-button whitespace-nowrap"
+              >
+                <span>Filter</span>
+                <i class="ri-filter-line ri-lg ml-2"></i>
+              </button>
+              <div
+                id="filterDropdown"
+                class="hidden absolute right-0 mt-2 w-64 bg-white border border-gray-200 rounded shadow-lg z-10"
+              >
+                <div class="p-4">
+                  <h4 class="font-medium mb-2">Style</h4>
+                  <div class="space-y-2 mb-4">
+                    <label class="custom-checkbox flex items-center">
+                      <input type="checkbox" />
+                      <span class="checkmark mr-2"></span>
+                      <span class="text-sm">Crew Neck</span>
+                    </label>
+                    <label class="custom-checkbox flex items-center">
+                      <input type="checkbox" />
+                      <span class="checkmark mr-2"></span>
+                      <span class="text-sm">V-Neck</span>
+                    </label>
+                    <label class="custom-checkbox flex items-center">
+                      <input type="checkbox" />
+                      <span class="checkmark mr-2"></span>
+                      <span class="text-sm">Quarter-Zip</span>
+                    </label>
+                  </div>
+                  <h4 class="font-medium mb-2">Size</h4>
+                  <div class="space-y-2 mb-4">
+                    <label class="custom-checkbox flex items-center">
+                      <input type="checkbox" />
+                      <span class="checkmark mr-2"></span>
+                      <span class="text-sm">XS</span>
+                    </label>
+                    <label class="custom-checkbox flex items-center">
+                      <input type="checkbox" />
+                      <span class="checkmark mr-2"></span>
+                      <span class="text-sm">S</span>
+                    </label>
+                    <label class="custom-checkbox flex items-center">
+                      <input type="checkbox" />
+                      <span class="checkmark mr-2"></span>
+                      <span class="text-sm">M</span>
+                    </label>
+                    <label class="custom-checkbox flex items-center">
+                      <input type="checkbox" />
+                      <span class="checkmark mr-2"></span>
+                      <span class="text-sm">L</span>
+                    </label>
+                    <label class="custom-checkbox flex items-center">
+                      <input type="checkbox" />
+                      <span class="checkmark mr-2"></span>
+                      <span class="text-sm">XL</span>
+                    </label>
+                  </div>
+                  <div class="flex justify-between">
+                    <button class="text-gray-600 text-sm">Clear All</button>
+                    <button
+                      class="bg-primary text-white px-4 py-2 text-sm !rounded-button whitespace-nowrap"
+                    >
+                      Apply
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div
+          class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"
+        >
+          <!-- Product 1 -->
+          <div class="bg-white rounded overflow-hidden group">
+            <div class="relative h-80 overflow-hidden">
+              <img
+                src="https://readdy.ai/api/search-image?query=A%20navy%20blue%20crew%20neck%20school%20sweater%20with%20an%20embroidered%20school%20crest%20on%20the%20left%20chest.%20The%20sweater%20is%20photographed%20on%20a%20plain%20white%20background%20with%20professional%20lighting%20to%20highlight%20the%20quality%20of%20the%20fabric%20and%20stitching.%20The%20sweater%20has%20ribbed%20cuffs%20and%20hem.%20The%20image%20shows%20the%20front%20view%20of%20the%20sweater.&width=400&height=500&seq=5&orientation=portrait"
+                alt="Classic Crew Neck"
+                class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-300"
+              />
+              <div
+                class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-10 transition-all duration-300"
+              ></div>
+              <button
+                class="absolute top-4 right-4 w-8 h-8 flex items-center justify-center bg-white rounded-full shadow-md"
+              >
+                <i class="ri-heart-line ri-lg text-gray-600"></i>
+              </button>
+              <div
+                class="absolute bottom-0 left-0 right-0 bg-white bg-opacity-90 py-3 px-4 transform translate-y-full group-hover:translate-y-0 transition-transform duration-300"
+              >
+                <button
+                  class="w-full bg-primary text-white py-2 !rounded-button whitespace-nowrap"
+                >
+                  Quick View
+                </button>
+              </div>
+            </div>
+            <div class="p-4">
+              <h3 class="text-lg font-medium mb-1">Classic Crew Neck</h3>
+              <p class="text-gray-500 text-sm mb-2">Navy Blue</p>
+              <div class="flex items-center mb-3">
+                <div class="flex space-x-1">
+                  <div
+                    class="w-5 h-5 rounded-full bg-blue-900 border border-gray-200"
+                  ></div>
+                  <div
+                    class="w-5 h-5 rounded-full bg-red-800 border border-gray-200"
+                  ></div>
+                  <div
+                    class="w-5 h-5 rounded-full bg-green-800 border border-gray-200"
+                  ></div>
+                  <div
+                    class="w-5 h-5 rounded-full bg-gray-800 border border-gray-200"
+                  ></div>
+                </div>
+                <span class="text-sm text-gray-500 ml-2">+2 colors</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="font-semibold">UGX 20,000</span>
+                <div class="flex items-center">
+                  <div class="flex">
+                    <i class="ri-star-fill ri-sm text-yellow-400"></i>
+                    <i class="ri-star-fill ri-sm text-yellow-400"></i>
+                    <i class="ri-star-fill ri-sm text-yellow-400"></i>
+                    <i class="ri-star-fill ri-sm text-yellow-400"></i>
+                    <i class="ri-star-half-fill ri-sm text-yellow-400"></i>
+                  </div>
+                  <span class="text-xs text-gray-500 ml-1">(42)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Product 2 -->
+          <div class="bg-white rounded overflow-hidden group">
+            <div class="relative h-80 overflow-hidden">
+              <img
+                src="https://readdy.ai/api/search-image?query=A%20burgundy%20v-neck%20school%20sweater%20with%20an%20embroidered%20school%20logo%20on%20the%20chest.%20The%20sweater%20is%20photographed%20on%20a%20clean%20white%20background%20with%20professional%20lighting%20to%20highlight%20the%20texture%20and%20quality%20of%20the%20fabric.%20The%20v-neck%20design%20is%20clearly%20visible%20with%20ribbed%20edges.%20The%20image%20shows%20the%20front%20view%20of%20the%20sweater%20with%20good%20detail%20of%20the%20stitching%20and%20emblem.&width=400&height=500&seq=6&orientation=portrait"
+                alt="Premium V-Neck"
+                class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-300"
+              />
+              <div
+                class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-10 transition-all duration-300"
+              ></div>
+              <button
+                class="absolute top-4 right-4 w-8 h-8 flex items-center justify-center bg-white rounded-full shadow-md"
+              >
+                <i class="ri-heart-line ri-lg text-gray-600"></i>
+              </button>
+              <div
+                class="absolute bottom-0 left-0 right-0 bg-white bg-opacity-90 py-3 px-4 transform translate-y-full group-hover:translate-y-0 transition-transform duration-300"
+              >
+                <button
+                  class="w-full bg-primary text-white py-2 !rounded-button whitespace-nowrap"
+                >
+                  Quick View
+                </button>
+              </div>
+            </div>
+            <div class="p-4">
+              <h3 class="text-lg font-medium mb-1">Premium V-Neck</h3>
+              <p class="text-gray-500 text-sm mb-2">Burgundy</p>
+              <div class="flex items-center mb-3">
+                <div class="flex space-x-1">
+                  <div
+                    class="w-5 h-5 rounded-full bg-red-800 border border-gray-200"
+                  ></div>
+                  <div
+                    class="w-5 h-5 rounded-full bg-blue-900 border border-gray-200"
+                  ></div>
+                  <div
+                    class="w-5 h-5 rounded-full bg-gray-800 border border-gray-200"
+                  ></div>
+                </div>
+                <span class="text-sm text-gray-500 ml-2">+1 color</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="font-semibold">UGX 20,000</span>
+                <div class="flex items-center">
+                  <div class="flex">
+                    <i class="ri-star-fill ri-sm text-yellow-400"></i>
+                    <i class="ri-star-fill ri-sm text-yellow-400"></i>
+                    <i class="ri-star-fill ri-sm text-yellow-400"></i>
+                    <i class="ri-star-fill ri-sm text-yellow-400"></i>
+                    <i class="ri-star-fill ri-sm text-yellow-400"></i>
+                  </div>
+                  <span class="text-xs text-gray-500 ml-1">(38)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Product 3 -->
+          <div class="bg-white rounded overflow-hidden group">
+            <div class="relative h-80 overflow-hidden">
+              <img
+                src="https://readdy.ai/api/search-image?query=A%20dark%20green%20quarter-zip%20school%20sweater%20with%20an%20embroidered%20school%20logo%20on%20the%20chest.%20The%20sweater%20features%20a%20standing%20collar%20and%20zipper%20at%20the%20neck.%20The%20image%20is%20taken%20on%20a%20clean%20white%20background%20with%20professional%20lighting%20to%20show%20the%20details%20of%20the%20zipper%20and%20collar.%20The%20sweater%20looks%20warm%20and%20high-quality%20with%20ribbed%20cuffs%20and%20waistband.%20The%20front%20view%20clearly%20shows%20the%20quarter-zip%20design.&width=400&height=500&seq=7&orientation=portrait"
+                alt="Athletic Quarter-Zip"
+                class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-300"
+              />
+              <div
+                class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-10 transition-all duration-300"
+              ></div>
+              <div
+                class="absolute top-4 left-4 bg-primary text-white text-xs font-medium px-2 py-1 rounded"
+              >
+                New
+              </div>
+              <button
+                class="absolute top-4 right-4 w-8 h-8 flex items-center justify-center bg-white rounded-full shadow-md"
+              >
+                <i class="ri-heart-line ri-lg text-gray-600"></i>
+              </button>
+              <div
+                class="absolute bottom-0 left-0 right-0 bg-white bg-opacity-90 py-3 px-4 transform translate-y-full group-hover:translate-y-0 transition-transform duration-300"
+              >
+                <button
+                  class="w-full bg-primary text-white py-2 !rounded-button whitespace-nowrap"
+                >
+                  Quick View
+                </button>
+              </div>
+            </div>
+            <div class="p-4">
+              <h3 class="text-lg font-medium mb-1">Athletic Quarter-Zip</h3>
+              <p class="text-gray-500 text-sm mb-2">Forest Green</p>
+              <div class="flex items-center mb-3">
+                <div class="flex space-x-1">
+                  <div
+                    class="w-5 h-5 rounded-full bg-green-800 border border-gray-200"
+                  ></div>
+                  <div
+                    class="w-5 h-5 rounded-full bg-blue-900 border border-gray-200"
+                  ></div>
+                  <div
+                    class="w-5 h-5 rounded-full bg-gray-800 border border-gray-200"
+                  ></div>
+                  <div
+                    class="w-5 h-5 rounded-full bg-red-800 border border-gray-200"
+                  ></div>
+                </div>
+                <span class="text-sm text-gray-500 ml-2">+3 colors</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="font-semibold">UGX 22,000</span>
+                <div class="flex items-center">
+                  <div class="flex">
+                    <i class="ri-star-fill ri-sm text-yellow-400"></i>
+                    <i class="ri-star-fill ri-sm text-yellow-400"></i>
+                    <i class="ri-star-fill ri-sm text-yellow-400"></i>
+                    <i class="ri-star-fill ri-sm text-yellow-400"></i>
+                    <i class="ri-star-line ri-sm text-yellow-400"></i>
+                  </div>
+                  <span class="text-xs text-gray-500 ml-1">(24)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Product 4 -->
+          <div class="bg-white rounded overflow-hidden group">
+            <div class="relative h-80 overflow-hidden">
+              <img
+                src="https://readdy.ai/api/search-image?query=A%20gray%20cardigan%20school%20sweater%20with%20an%20embroidered%20school%20emblem%20on%20the%20chest.%20The%20cardigan%20features%20buttons%20down%20the%20front%20and%20two%20pockets%20at%20the%20waist.%20The%20image%20is%20taken%20on%20a%20clean%20white%20background%20with%20professional%20lighting%20to%20show%20the%20details%20of%20the%20buttons%20and%20pockets.%20The%20cardigan%20looks%20elegant%20and%20high-quality%20with%20ribbed%20cuffs%20and%20hem.%20The%20front%20view%20clearly%20shows%20the%20cardigan%20design.&width=400&height=500&seq=8&orientation=portrait"
+                alt="Classic Cardigan"
+                class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-300"
+              />
+              <div
+                class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-10 transition-all duration-300"
+              ></div>
+              <button
+                class="absolute top-4 right-4 w-8 h-8 flex items-center justify-center bg-white rounded-full shadow-md"
+              >
+                <i class="ri-heart-line ri-lg text-gray-600"></i>
+              </button>
+              <div
+                class="absolute bottom-0 left-0 right-0 bg-white bg-opacity-90 py-3 px-4 transform translate-y-full group-hover:translate-y-0 transition-transform duration-300"
+              >
+                <button
+                  class="w-full bg-primary text-white py-2 !rounded-button whitespace-nowrap"
+                >
+                  Quick View
+                </button>
+              </div>
+            </div>
+            <div class="p-4">
+              <h3 class="text-lg font-medium mb-1">Classic Cardigan</h3>
+              <p class="text-gray-500 text-sm mb-2">Heather Gray</p>
+              <div class="flex items-center mb-3">
+                <div class="flex space-x-1">
+                  <div
+                    class="w-5 h-5 rounded-full bg-gray-500 border border-gray-200"
+                  ></div>
+                  <div
+                    class="w-5 h-5 rounded-full bg-blue-900 border border-gray-200"
+                  ></div>
+                  <div
+                    class="w-5 h-5 rounded-full bg-red-800 border border-gray-200"
+                  ></div>
+                </div>
+                <span class="text-sm text-gray-500 ml-2">+1 color</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="font-semibold">UGX 24,000</span>
+                <div class="flex items-center">
+                  <div class="flex">
+                    <i class="ri-star-fill ri-sm text-yellow-400"></i>
+                    <i class="ri-star-fill ri-sm text-yellow-400"></i>
+                    <i class="ri-star-fill ri-sm text-yellow-400"></i>
+                    <i class="ri-star-fill ri-sm text-yellow-400"></i>
+                    <i class="ri-star-half-fill ri-sm text-yellow-400"></i>
+                  </div>
+                  <span class="text-xs text-gray-500 ml-1">(31)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="flex justify-center mt-10">
+          <button
+            class="border border-gray-300 text-gray-700 px-6 py-3 font-medium !rounded-button whitespace-nowrap hover:bg-gray-50 transition"
+          >
+            View All Products
+          </button>
+        </div>
+      </div>
+    </section>
+    <!-- Customization Section -->
+    <section class="py-16 bg-gray-50">
+      <div class="container mx-auto px-4">
+        <div class="flex flex-col md:flex-row items-center gap-8 md:gap-16">
+          <div class="w-full md:w-1/2">
+            <h2 class="text-3xl font-bold mb-4">
+              Design Your Own School Sweater
+            </h2>
+            <p class="text-gray-600 mb-6">
+              Create a unique sweater that represents your school spirit. Choose
+              from various styles, colors, and customization options.
+            </p>
+            <div class="bg-white p-6 rounded shadow-md mb-6">
+              <h3 class="text-lg font-medium mb-4">Customization Options</h3>
+              <!-- Style Selection -->
+              <div class="mb-6">
+                <label class="block text-sm font-medium text-gray-700 mb-2"
+                  >Sweater Style</label
+                >
+                <div class="grid grid-cols-3 gap-3">
+                  <label class="custom-radio flex flex-col items-center">
+                    <input type="radio" name="sweaterStyle" checked />
+                    <div
+                      class="p-3 border border-gray-200 rounded text-center w-full hover:border-primary cursor-pointer"
+                    >
+                      <div
+                        class="w-8 h-8 mx-auto flex items-center justify-center mb-1"
+                      >
+                        <i class="ri-t-shirt-line ri-lg"></i>
+                      </div>
+                      <span class="text-sm">Crew Neck</span>
+                    </div>
+                  </label>
+                  <label class="custom-radio flex flex-col items-center">
+                    <input type="radio" name="sweaterStyle" />
+                    <div
+                      class="p-3 border border-gray-200 rounded text-center w-full hover:border-primary cursor-pointer"
+                    >
+                      <div
+                        class="w-8 h-8 mx-auto flex items-center justify-center mb-1"
+                      >
+                        <i class="ri-t-shirt-air-line ri-lg"></i>
+                      </div>
+                      <span class="text-sm">V-Neck</span>
+                    </div>
+                  </label>
+                  <label class="custom-radio flex flex-col items-center">
+                    <input type="radio" name="sweaterStyle" />
+                    <div
+                      class="p-3 border border-gray-200 rounded text-center w-full hover:border-primary cursor-pointer"
+                    >
+                      <div
+                        class="w-8 h-8 mx-auto flex items-center justify-center mb-1"
+                      >
+                        <i class="ri-shirt-line ri-lg"></i>
+                      </div>
+                      <span class="text-sm">Quarter-Zip</span>
+                    </div>
+                  </label>
+                </div>
+              </div>
+              <!-- Color Selection -->
+              <div class="mb-6">
+                <label class="block text-sm font-medium text-gray-700 mb-2"
+                  >Color</label
+                >
+                <div class="flex flex-wrap gap-3">
+                  <div
+                    class="color-option selected bg-blue-900"
+                    data-color="Navy Blue"
+                  ></div>
+                  <div
+                    class="color-option bg-red-800"
+                    data-color="Burgundy"
+                  ></div>
+                  <div
+                    class="color-option bg-green-800"
+                    data-color="Forest Green"
+                  ></div>
+                  <div
+                    class="color-option bg-gray-800"
+                    data-color="Black"
+                  ></div>
+                  <div class="color-option bg-gray-500" data-color="Gray"></div>
+                  <div
+                    class="color-option bg-purple-800"
+                    data-color="Purple"
+                  ></div>
+                </div>
+                <p class="text-sm text-gray-500 mt-2">Selected: Navy Blue</p>
+              </div>
+              <!-- Logo Placement -->
+              <div class="mb-6">
+                <label class="block text-sm font-medium text-gray-700 mb-2"
+                  >Logo Placement</label
+                >
+                <div class="grid grid-cols-3 gap-3">
+                  <label class="custom-radio flex flex-col items-center">
+                    <input type="radio" name="logoPlacement" checked />
+                    <div
+                      class="p-3 border border-gray-200 rounded text-center w-full hover:border-primary cursor-pointer"
+                    >
+                      <div
+                        class="w-8 h-8 mx-auto flex items-center justify-center mb-1"
+                      >
+                        <i class="ri-layout-left-line ri-lg"></i>
+                      </div>
+                      <span class="text-sm">Left Chest</span>
+                    </div>
+                  </label>
+                  <label class="custom-radio flex flex-col items-center">
+                    <input type="radio" name="logoPlacement" />
+                    <div
+                      class="p-3 border border-gray-200 rounded text-center w-full hover:border-primary cursor-pointer"
+                    >
+                      <div
+                        class="w-8 h-8 mx-auto flex items-center justify-center mb-1"
+                      >
+                        <i class="ri-layout-top-line ri-lg"></i>
+                      </div>
+                      <span class="text-sm">Center Chest</span>
+                    </div>
+                  </label>
+                  <label class="custom-radio flex flex-col items-center">
+                    <input type="radio" name="logoPlacement" />
+                    <div
+                      class="p-3 border border-gray-200 rounded text-center w-full hover:border-primary cursor-pointer"
+                    >
+                      <div
+                        class="w-8 h-8 mx-auto flex items-center justify-center mb-1"
+                      >
+                        <i class="ri-layout-right-line ri-lg"></i>
+                      </div>
+                      <span class="text-sm">Right Chest</span>
+                    </div>
+                  </label>
+                </div>
+              </div>
+              <!-- Embroidery Options -->
+              <div class="mb-6">
+                <label class="block text-sm font-medium text-gray-700 mb-2"
+                  >Embroidery Style</label
+                >
+                <div class="grid grid-cols-3 gap-3">
+                  <label class="custom-radio flex flex-col items-center">
+                    <input type="radio" name="embroideryStyle" checked />
+                    <div
+                      class="p-3 border border-gray-200 rounded text-center w-full hover:border-primary cursor-pointer"
+                    >
+                      <div class="w-full h-24 mb-2 overflow-hidden rounded">
+                        <img
+                          src="https://readdy.ai/api/search-image?query=Close-up%20detailed%20shot%20of%20classic%20flat%20embroidery%20on%20a%20navy%20blue%20sweater%2C%20showing%20precise%20and%20clean%20stitching%20of%20a%20school%20logo.%20The%20embroidery%20has%20a%20professional%20and%20traditional%20appearance%20with%20neat%20edges%20and%20clear%20details.&width=200&height=150&seq=13&orientation=landscape"
+                          alt="Classic Flat Embroidery"
+                          class="w-full h-full object-cover"
+                        />
+                      </div>
+                      <span class="text-sm">Classic Flat</span>
+                    </div>
+                  </label>
+                  <label class="custom-radio flex flex-col items-center">
+                    <input type="radio" name="embroideryStyle" />
+                    <div
+                      class="p-3 border border-gray-200 rounded text-center w-full hover:border-primary cursor-pointer"
+                    >
+                      <div class="w-full h-24 mb-2 overflow-hidden rounded">
+                        <img
+                          src="https://readdy.ai/api/search-image?query=Close-up%20of%203D%20puff%20embroidery%20on%20a%20school%20sweater%2C%20showing%20raised%20and%20textured%20stitching%20that%20creates%20a%20three-dimensional%20effect.%20The%20embroidery%20has%20a%20bold%20and%20modern%20appearance%20with%20excellent%20depth%20and%20dimension.&width=200&height=150&seq=14&orientation=landscape"
+                          alt="3D Puff Embroidery"
+                          class="w-full h-full object-cover"
+                        />
+                      </div>
+                      <span class="text-sm">3D Puff</span>
+                    </div>
+                  </label>
+                  <label class="custom-radio flex flex-col items-center">
+                    <input type="radio" name="embroideryStyle" />
+                    <div
+                      class="p-3 border border-gray-200 rounded text-center w-full hover:border-primary cursor-pointer"
+                    >
+                      <div class="w-full h-24 mb-2 overflow-hidden rounded">
+                        <img
+                          src="https://readdy.ai/api/search-image?query=Close-up%20of%20metallic%20thread%20embroidery%20on%20a%20dark%20school%20sweater%2C%20showing%20shimmering%20gold%20or%20silver%20stitching%20that%20creates%20an%20elegant%20and%20premium%20appearance.%20The%20embroidery%20has%20a%20luxurious%20finish%20with%20subtle%20light-catching%20effects.&width=200&height=150&seq=15&orientation=landscape"
+                          alt="Metallic Thread"
+                          class="w-full h-full object-cover"
+                        />
+                      </div>
+                      <span class="text-sm">Metallic Thread</span>
+                    </div>
+                  </label>
+                </div>
+                <div class="mt-4 space-y-4">
+                  <div class="flex items-start">
+                    <div
+                      class="w-5 h-5 flex items-center justify-center text-primary mr-2 mt-0.5"
+                    >
+                      <i class="ri-check-line ri-lg"></i>
+                    </div>
+                    <p class="text-sm text-gray-600">
+                      Classic Flat: Traditional, clean look perfect for school
+                      logos
+                    </p>
+                  </div>
+                  <div class="flex items-start">
+                    <div
+                      class="w-5 h-5 flex items-center justify-center text-primary mr-2 mt-0.5"
+                    >
+                      <i class="ri-check-line ri-lg"></i>
+                    </div>
+                    <p class="text-sm text-gray-600">
+                      3D Puff: Modern, raised effect for bold designs
+                    </p>
+                  </div>
+                  <div class="flex items-start">
+                    <div
+                      class="w-5 h-5 flex items-center justify-center text-primary mr-2 mt-0.5"
+                    >
+                      <i class="ri-check-line ri-lg"></i>
+                    </div>
+                    <p class="text-sm text-gray-600">
+                      Metallic Thread: Premium finish for special editions
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <!-- Text Customization -->
+              <div class="mb-6">
+                <label class="block text-sm font-medium text-gray-700 mb-2"
+                  >Front Text Customization</label
+                >
+                <input
+                  type="text"
+                  placeholder="Enter text for front (optional)"
+                  class="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent mb-3"
+                />
+                <label class="block text-sm font-medium text-gray-700 mb-2"
+                  >Back Text Customization</label
+                >
+                <input
+                  type="text"
+                  placeholder="Enter text for back (optional)"
+                  class="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                />
+              </div>
+              <!-- Engraving Options -->
+              <div class="mb-6">
+                <label class="block text-sm font-medium text-gray-700 mb-2"
+                  >Personalized Engraving</label
+                >
+                <div class="space-y-4">
+                  <div>
+                    <label class="flex items-center mb-2">
+                      <input
+                        type="checkbox"
+                        class="form-checkbox text-primary rounded border-gray-300 focus:ring-primary"
+                        id="nameEngraving"
+                      />
+                      <span class="ml-2 text-sm text-gray-600"
+                        >Add name engraving</span
+                      >
+                    </label>
+                    <input
+                      type="text"
+                      placeholder="Enter name for engraving"
+                      class="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                      id="nameEngravingInput"
+                      disabled
+                    />
+                  </div>
+                  <div>
+                    <label class="flex items-center mb-2">
+                      <input
+                        type="checkbox"
+                        class="form-checkbox text-primary rounded border-gray-300 focus:ring-primary"
+                        id="numberEngraving"
+                      />
+                      <span class="ml-2 text-sm text-gray-600"
+                        >Add number engraving</span
+                      >
+                    </label>
+                    <input
+                      type="text"
+                      placeholder="Enter number for engraving"
+                      class="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                      id="numberEngravingInput"
+                      disabled
+                    />
+                  </div>
+                  <div class="grid grid-cols-2 gap-3">
+                    <div>
+                      <label class="block text-sm text-gray-600 mb-1"
+                        >Engraving Location</label
+                      >
+                      <select
+                        class="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                      >
+                        <option value="sleeve">Right Sleeve</option>
+                        <option value="sleeve">Left Sleeve</option>
+                        <option value="hem">Bottom Hem</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label class="block text-sm text-gray-600 mb-1"
+                        >Font Style</label
+                      >
+                      <select
+                        class="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                      >
+                        <option value="classic">Classic</option>
+                        <option value="script">Script</option>
+                        <option value="block">Block</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <button
+                class="w-full bg-primary text-white py-3 font-medium !rounded-button whitespace-nowrap hover:bg-blue-600 transition"
+              >
+                Start Designing
+              </button>
+            </div>
+          </div>
+          <div class="w-full md:w-1/2">
+            <div class="bg-white p-6 rounded shadow-md">
+              <h3 class="text-lg font-medium mb-4">Preview</h3>
+              <div
+                class="aspect-w-4 aspect-h-5 bg-gray-100 rounded overflow-hidden relative"
+              >
+                <img
+                  src="https://readdy.ai/api/search-image?query=A%203D%20mockup%20of%20a%20navy%20blue%20crew%20neck%20school%20sweater%20with%20a%20school%20emblem%20on%20the%20left%20chest.%20The%20sweater%20is%20displayed%20on%20an%20invisible%20mannequin%20against%20a%20clean%20white%20background.%20The%20image%20shows%20a%20realistic%20preview%20of%20how%20the%20sweater%20would%20look%20when%20worn%2C%20with%20natural%20folds%20and%20texture.%20The%20emblem%20is%20clearly%20visible%20and%20the%20overall%20presentation%20is%20professional%20and%20clean.&width=600&height=700&seq=9&orientation=portrait"
+                  alt="Sweater Preview"
+                  class="w-full h-full object-cover"
+                />
+                <div class="absolute inset-0 flex items-center justify-center">
+                  <div class="bg-white bg-opacity-90 p-4 rounded shadow-lg">
+                    <p class="text-center text-gray-600">
+                      Crew Neck - Navy Blue
+                    </p>
+                    <p class="text-center text-gray-600">Logo on Left Chest</p>
+                  </div>
+                </div>
+              </div>
+              <div class="mt-4">
+                <p class="text-sm text-gray-500 mb-2">
+                  Note: Preview is for illustration purposes only. Actual
+                  product may vary slightly.
+                </p>
+                <div class="flex justify-between items-center">
+                  <span class="font-semibold text-xl">UGX 189,900</span>
+                  <div class="flex space-x-2">
+                    <button
+                      class="border border-gray-300 text-gray-700 px-4 py-2 !rounded-button whitespace-nowrap hover:bg-gray-50 transition"
+                    >
+                      Save Design
+                    </button>
+                    <button
+                      class="bg-primary text-white px-4 py-2 !rounded-button whitespace-nowrap hover:bg-blue-600 transition"
+                    >
+                      Add to Cart
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Size Guide Section -->
+    <section class="py-16">
+      <div class="container mx-auto px-4">
+        <h2 class="text-3xl font-bold text-center mb-12">Size Guide</h2>
+        <div class="flex flex-col md:flex-row gap-8 md:gap-16">
+          <div class="w-full md:w-1/2">
+            <div class="bg-white p-6 rounded shadow-md">
+              <h3 class="text-xl font-semibold mb-4">Size Chart</h3>
+              <div class="overflow-x-auto">
+                <table class="w-full">
+                  <thead>
+                    <tr class="bg-gray-100">
+                      <th class="px-4 py-2 text-left">Size</th>
+                      <th class="px-4 py-2 text-left">Chest (in)</th>
+                      <th class="px-4 py-2 text-left">Length (in)</th>
+                      <th class="px-4 py-2 text-left">Sleeve (in)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="border-b">
+                      <td class="px-4 py-2">XS</td>
+                      <td class="px-4 py-2">34-36</td>
+                      <td class="px-4 py-2">25</td>
+                      <td class="px-4 py-2">32</td>
+                    </tr>
+                    <tr class="border-b">
+                      <td class="px-4 py-2">S</td>
+                      <td class="px-4 py-2">36-38</td>
+                      <td class="px-4 py-2">26</td>
+                      <td class="px-4 py-2">33</td>
+                    </tr>
+                    <tr class="border-b">
+                      <td class="px-4 py-2">M</td>
+                      <td class="px-4 py-2">38-40</td>
+                      <td class="px-4 py-2">27</td>
+                      <td class="px-4 py-2">34</td>
+                    </tr>
+                    <tr class="border-b">
+                      <td class="px-4 py-2">L</td>
+                      <td class="px-4 py-2">40-42</td>
+                      <td class="px-4 py-2">28</td>
+                      <td class="px-4 py-2">35</td>
+                    </tr>
+                    <tr class="border-b">
+                      <td class="px-4 py-2">XL</td>
+                      <td class="px-4 py-2">42-44</td>
+                      <td class="px-4 py-2">29</td>
+                      <td class="px-4 py-2">36</td>
+                    </tr>
+                    <tr>
+                      <td class="px-4 py-2">XXL</td>
+                      <td class="px-4 py-2">44-46</td>
+                      <td class="px-4 py-2">30</td>
+                      <td class="px-4 py-2">37</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="text-sm text-gray-500 mt-4">
+                All measurements are in inches. For the best fit, we recommend
+                measuring yourself and comparing to the chart above.
+              </p>
+            </div>
+            <div class="bg-white p-6 rounded shadow-md mt-6">
+              <h3 class="text-xl font-semibold mb-4">How to Measure</h3>
+              <div class="space-y-4">
+                <div>
+                  <h4 class="font-medium mb-1">Chest</h4>
+                  <p class="text-gray-600 text-sm">
+                    Measure around the fullest part of your chest, keeping the
+                    tape horizontal.
+                  </p>
+                </div>
+                <div>
+                  <h4 class="font-medium mb-1">Length</h4>
+                  <p class="text-gray-600 text-sm">
+                    Measure from the highest point of the shoulder to the bottom
+                    hem.
+                  </p>
+                </div>
+                <div>
+                  <h4 class="font-medium mb-1">Sleeve</h4>
+                  <p class="text-gray-600 text-sm">
+                    Measure from the shoulder seam to the end of the sleeve.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="w-full md:w-1/2">
+            <div class="bg-white p-6 rounded shadow-md mb-6">
+              <h3 class="text-xl font-semibold mb-4">Find Your Size</h3>
+              <p class="text-gray-600 mb-6">
+                Answer a few questions to find your perfect fit.
+              </p>
+              <div class="space-y-6">
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2"
+                    >Height</label
+                  >
+                  <div class="flex">
+                    <input
+                      type="number"
+                      placeholder="Feet"
+                      class="w-1/2 px-4 py-2 border border-gray-300 rounded-l focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                    />
+                    <input
+                      type="number"
+                      placeholder="Inches"
+                      class="w-1/2 px-4 py-2 border border-gray-300 rounded-r focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                    />
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2"
+                    >Weight (lbs)</label
+                  >
+                  <input
+                    type="number"
+                    placeholder="Weight"
+                    class="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                  />
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2"
+                    >Body Type</label
+                  >
+                  <div class="grid grid-cols-3 gap-3">
+                    <label class="custom-radio flex flex-col items-center">
+                      <input type="radio" name="bodyType" />
+                      <div
+                        class="p-3 border border-gray-200 rounded text-center w-full hover:border-primary cursor-pointer"
+                      >
+                        <div
+                          class="w-8 h-8 mx-auto flex items-center justify-center mb-1"
+                        >
+                          <i class="ri-user-line ri-lg"></i>
+                        </div>
+                        <span class="text-sm">Slim</span>
+                      </div>
+                    </label>
+                    <label class="custom-radio flex flex-col items-center">
+                      <input type="radio" name="bodyType" checked />
+                      <div
+                        class="p-3 border border-gray-200 rounded text-center w-full hover:border-primary cursor-pointer"
+                      >
+                        <div
+                          class="w-8 h-8 mx-auto flex items-center justify-center mb-1"
+                        >
+                          <i class="ri-user-fill ri-lg"></i>
+                        </div>
+                        <span class="text-sm">Average</span>
+                      </div>
+                    </label>
+                    <label class="custom-radio flex flex-col items-center">
+                      <input type="radio" name="bodyType" />
+                      <div
+                        class="p-3 border border-gray-200 rounded text-center w-full hover:border-primary cursor-pointer"
+                      >
+                        <div
+                          class="w-8 h-8 mx-auto flex items-center justify-center mb-1"
+                        >
+                          <i class="ri-user-star-line ri-lg"></i>
+                        </div>
+                        <span class="text-sm">Athletic</span>
+                      </div>
+                    </label>
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2"
+                    >Fit Preference</label
+                  >
+                  <div class="flex items-center justify-between">
+                    <span class="text-sm text-gray-500">Slim</span>
+                    <input
+                      type="range"
+                      min="1"
+                      max="5"
+                      value="3"
+                      class="custom-range mx-4"
+                    />
+                    <span class="text-sm text-gray-500">Loose</span>
+                  </div>
+                </div>
+                <button
+                  class="w-full bg-primary text-white py-3 font-medium !rounded-button whitespace-nowrap hover:bg-blue-600 transition"
+                >
+                  Calculate My Size
+                </button>
+              </div>
+            </div>
+            <div class="bg-white p-6 rounded shadow-md">
+              <h3 class="text-xl font-semibold mb-4">Fit Guide</h3>
+              <div class="space-y-4">
+                <div class="flex items-start">
+                  <div
+                    class="w-10 h-10 flex items-center justify-center bg-blue-100 rounded-full text-primary mr-3"
+                  >
+                    <i class="ri-t-shirt-line ri-lg"></i>
+                  </div>
+                  <div>
+                    <h4 class="font-medium">Crew Neck</h4>
+                    <p class="text-sm text-gray-600">
+                      Standard fit, comfortable around the neck and shoulders.
+                      Great for layering.
+                    </p>
+                  </div>
+                </div>
+                <div class="flex items-start">
+                  <div
+                    class="w-10 h-10 flex items-center justify-center bg-blue-100 rounded-full text-primary mr-3"
+                  >
+                    <i class="ri-t-shirt-air-line ri-lg"></i>
+                  </div>
+                  <div>
+                    <h4 class="font-medium">V-Neck</h4>
+                    <p class="text-sm text-gray-600">
+                      Slightly more fitted style with a V-shaped neckline.
+                      Elegant and versatile.
+                    </p>
+                  </div>
+                </div>
+                <div class="flex items-start">
+                  <div
+                    class="w-10 h-10 flex items-center justify-center bg-blue-100 rounded-full text-primary mr-3"
+                  >
+                    <i class="ri-shirt-line ri-lg"></i>
+                  </div>
+                  <div>
+                    <h4 class="font-medium">Quarter-Zip</h4>
+                    <p class="text-sm text-gray-600">
+                      Athletic fit with a stand-up collar and quarter-length
+                      zipper. Provides extra warmth.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Bulk Order Section -->
+    <section class="py-16 bg-gray-50">
+      <div class="container mx-auto px-4">
+        <div class="flex flex-col md:flex-row items-center gap-8 md:gap-16">
+          <div class="w-full md:w-1/2">
+            <h2 class="text-3xl font-bold mb-4">
+              Bulk Orders for Schools & Teams
+            </h2>
+            <p class="text-gray-600 mb-6">
+              Get special pricing when ordering for your entire class, team, or
+              school. Our bulk order program offers discounts, personalized
+              service, and quick turnaround.
+            </p>
+            <div class="bg-white p-6 rounded shadow-md">
+              <h3 class="text-xl font-semibold mb-4">Volume Discounts</h3>
+              <div class="overflow-x-auto">
+                <table class="w-full">
+                  <thead>
+                    <tr class="bg-gray-100">
+                      <th class="px-4 py-2 text-left">Quantity</th>
+                      <th class="px-4 py-2 text-left">Discount</th>
+                      <th class="px-4 py-2 text-left">Price Per Item</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="border-b">
+                      <td class="px-4 py-2">10-24</td>
+                      <td class="px-4 py-2">10%</td>
+                      <td class="px-4 py-2">UGX 170,900</td>
+                    </tr>
+                    <tr class="border-b">
+                      <td class="px-4 py-2">25-49</td>
+                      <td class="px-4 py-2">15%</td>
+                      <td class="px-4 py-2">UGX 161,400</td>
+                    </tr>
+                    <tr class="border-b">
+                      <td class="px-4 py-2">50-99</td>
+                      <td class="px-4 py-2">20%</td>
+                      <td class="px-4 py-2">UGX 151,900</td>
+                    </tr>
+                    <tr>
+                      <td class="px-4 py-2">100+</td>
+                      <td class="px-4 py-2">25%</td>
+                      <td class="px-4 py-2">UGX 142,400</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="text-sm text-gray-500 mt-4">
+                Prices based on standard crew neck sweaters. Additional
+                customization may affect pricing.
+              </p>
+            </div>
+            <div class="bg-white p-6 rounded shadow-md mt-6">
+              <h3 class="text-xl font-semibold mb-4">Bulk Order Benefits</h3>
+              <div class="space-y-3">
+                <div class="flex items-start">
+                  <div
+                    class="w-5 h-5 flex items-center justify-center text-primary mr-2 mt-0.5"
+                  >
+                    <i class="ri-check-line ri-lg"></i>
+                  </div>
+                  <p class="text-gray-600">
+                    Dedicated account manager for your order
+                  </p>
+                </div>
+                <div class="flex items-start">
+                  <div
+                    class="w-5 h-5 flex items-center justify-center text-primary mr-2 mt-0.5"
+                  >
+                    <i class="ri-check-line ri-lg"></i>
+                  </div>
+                  <p class="text-gray-600">
+                    Free design consultation and mockups
+                  </p>
+                </div>
+                <div class="flex items-start">
+                  <div
+                    class="w-5 h-5 flex items-center justify-center text-primary mr-2 mt-0.5"
+                  >
+                    <i class="ri-check-line ri-lg"></i>
+                  </div>
+                  <p class="text-gray-600">Priority production and shipping</p>
+                </div>
+                <div class="flex items-start">
+                  <div
+                    class="w-5 h-5 flex items-center justify-center text-primary mr-2 mt-0.5"
+                  >
+                    <i class="ri-check-line ri-lg"></i>
+                  </div>
+                  <p class="text-gray-600">
+                    Flexible payment options for schools
+                  </p>
+                </div>
+                <div class="flex items-start">
+                  <div
+                    class="w-5 h-5 flex items-center justify-center text-primary mr-2 mt-0.5"
+                  >
+                    <i class="ri-check-line ri-lg"></i>
+                  </div>
+                  <p class="text-gray-600">
+                    Individual packaging with name labels
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="w-full md:w-1/2">
+            <div class="bg-white p-6 rounded shadow-md">
+              <h3 class="text-xl font-semibold mb-6">
+                Request Bulk Order Quote
+              </h3>
+              <form>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1"
+                      >First Name*</label
+                    >
+                    <input
+                      type="text"
+                      class="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                      required
+                    />
+                  </div>
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1"
+                      >Last Name*</label
+                    >
+                    <input
+                      type="text"
+                      class="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                      required
+                    />
+                  </div>
+                </div>
+                <div class="mb-4">
+                  <label class="block text-sm font-medium text-gray-700 mb-1"
+                    >School/Organization*</label
+                  >
+                  <input
+                    type="text"
+                    class="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                    required
+                  />
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1"
+                      >Email*</label
+                    >
+                    <input
+                      type="email"
+                      class="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                      required
+                    />
+                  </div>
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1"
+                      >Phone*</label
+                    >
+                    <input
+                      type="tel"
+                      class="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                      required
+                    />
+                  </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1"
+                      >Estimated Quantity*</label
+                    >
+                    <input
+                      type="number"
+                      min="10"
+                      class="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                      required
+                    />
+                  </div>
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1"
+                      >Desired Delivery Date</label
+                    >
+                    <input
+                      type="date"
+                      class="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                    />
+                  </div>
+                </div>
+                <div class="mb-4">
+                  <label class="block text-sm font-medium text-gray-700 mb-1"
+                    >Sweater Style*</label
+                  >
+                  <div class="relative">
+                    <select
+                      class="w-full px-4 py-2 border border-gray-300 rounded appearance-none focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent pr-8"
+                      required
+                    >
+                      <option value="">Select a style</option>
+                      <option value="crew">Crew Neck</option>
+                      <option value="vneck">V-Neck</option>
+                      <option value="quarter">Quarter-Zip</option>
+                      <option value="cardigan">Cardigan</option>
+                      <option value="mixed">Mixed Styles</option>
+                    </select>
+                    <div
+                      class="absolute inset-y-0 right-0 flex items-center px-2 pointer-events-none"
+                    >
+                      <i class="ri-arrow-down-s-line ri-lg text-gray-400"></i>
+                    </div>
+                  </div>
+                </div>
+                <div class="mb-4">
+                  <label class="block text-sm font-medium text-gray-700 mb-1"
+                    >Additional Information</label
+                  >
+                  <textarea
+                    rows="4"
+                    class="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                    placeholder="Tell us about your customization needs, logo details, etc."
+                  ></textarea>
+                </div>
+                <div class="mb-6">
+                  <label class="custom-checkbox flex items-start">
+                    <input type="checkbox" required />
+                    <span class="checkmark mr-2 mt-0.5"></span>
+                    <span class="text-sm text-gray-600"
+                      >I agree to be contacted regarding my bulk order
+                      inquiry</span
+                    >
+                  </label>
+                </div>
+                <button
+                  type="submit"
+                  class="w-full bg-primary text-white py-3 font-medium !rounded-button whitespace-nowrap hover:bg-blue-600 transition"
+                >
+                  Submit Request
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Testimonials -->
+    <section class="py-16">
+      <div class="container mx-auto px-4">
+        <h2 class="text-3xl font-bold text-center mb-12">
+          What Our Customers Say
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div class="bg-white p-6 rounded shadow-md">
+            <div class="flex text-yellow-400 mb-4">
+              <i class="ri-star-fill ri-lg"></i>
+              <i class="ri-star-fill ri-lg"></i>
+              <i class="ri-star-fill ri-lg"></i>
+              <i class="ri-star-fill ri-lg"></i>
+              <i class="ri-star-fill ri-lg"></i>
+            </div>
+            <p class="text-gray-600 mb-6">
+              "The quality of these sweaters exceeded our expectations. Our
+              entire volleyball team loves them, and the embroidery of our
+              school logo looks fantastic. The ordering process was smooth, and
+              everything arrived on time."
+            </p>
+            <div class="flex items-center">
+              <div
+                class="w-12 h-12 bg-gray-200 rounded-full overflow-hidden mr-4"
+              >
+                <div
+                  class="w-12 h-12 flex items-center justify-center bg-primary text-white rounded-full"
+                >
+                  <span class="font-medium">JM</span>
+                </div>
+              </div>
+              <div>
+                <h4 class="font-medium">Jennifer Mitchell</h4>
+                <p class="text-sm text-gray-500">
+                  Athletic Director, Westfield High
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="bg-white p-6 rounded shadow-md">
+            <div class="flex text-yellow-400 mb-4">
+              <i class="ri-star-fill ri-lg"></i>
+              <i class="ri-star-fill ri-lg"></i>
+              <i class="ri-star-fill ri-lg"></i>
+              <i class="ri-star-fill ri-lg"></i>
+              <i class="ri-star-fill ri-lg"></i>
+            </div>
+            <p class="text-gray-600 mb-6">
+              "We ordered customized quarter-zip sweaters for our graduating
+              class. The personalization options were perfect, and the customer
+              service team was incredibly helpful with our design questions.
+              Everyone loved having their names on the sleeves!"
+            </p>
+            <div class="flex items-center">
+              <div
+                class="w-12 h-12 bg-gray-200 rounded-full overflow-hidden mr-4"
+              >
+                <div
+                  class="w-12 h-12 flex items-center justify-center bg-primary text-white rounded-full"
+                >
+                  <span class="font-medium">DP</span>
+                </div>
+              </div>
+              <div>
+                <h4 class="font-medium">David Patterson</h4>
+                <p class="text-sm text-gray-500">
+                  Class President, Oakridge Academy
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="bg-white p-6 rounded shadow-md">
+            <div class="flex text-yellow-400 mb-4">
+              <i class="ri-star-fill ri-lg"></i>
+              <i class="ri-star-fill ri-lg"></i>
+              <i class="ri-star-fill ri-lg"></i>
+              <i class="ri-star-fill ri-lg"></i>
+              <i class="ri-star-half-fill ri-lg"></i>
+            </div>
+            <p class="text-gray-600 mb-6">
+              "As a school administrator, I appreciate the bulk ordering
+              process. It was straightforward, and the volume discount saved our
+              school budget significantly. The sweaters have held up well
+              through many washes, and students wear them with pride."
+            </p>
+            <div class="flex items-center">
+              <div
+                class="w-12 h-12 bg-gray-200 rounded-full overflow-hidden mr-4"
+              >
+                <div
+                  class="w-12 h-12 flex items-center justify-center bg-primary text-white rounded-full"
+                >
+                  <span class="font-medium">RJ</span>
+                </div>
+              </div>
+              <div>
+                <h4 class="font-medium">Rebecca Johnson</h4>
+                <p class="text-sm text-gray-500">
+                  Principal, Lakeview Elementary
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Newsletter -->
+    <section class="py-16 bg-primary bg-opacity-10">
+      <div class="container mx-auto px-4 text-center">
+        <h2 class="text-3xl font-bold mb-3">Stay Updated</h2>
+        <p class="text-gray-600 mb-8 max-w-2xl mx-auto">
+          Subscribe to our newsletter for exclusive offers, new product
+          announcements, and school spirit inspiration.
+        </p>
+        <div class="max-w-md mx-auto flex">
+          <input
+            type="email"
+            placeholder="Your email address"
+            class="flex-1 px-4 py-3 rounded-l border-none focus:outline-none focus:ring-2 focus:ring-primary"
+          />
+          <button
+            class="bg-primary text-white px-6 py-3 rounded-r font-medium hover:bg-blue-600 transition whitespace-nowrap"
+          >
+            Subscribe
+          </button>
+        </div>
+        <p class="text-sm text-gray-500 mt-4">
+          We respect your privacy. Unsubscribe at any time.
+        </p>
+      </div>
+    </section>
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white pt-16 pb-8">
+      <div class="container mx-auto px-4">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+          <div>
+            <h3 class="font-['Pacifico'] text-2xl mb-4">logo</h3>
+            <p class="text-gray-300 mb-4">
+              Premium quality custom school sweaters since 2010. Designed with
+              pride, made to last.
+            </p>
+            <div class="flex space-x-4">
+              <a
+                href="#"
+                class="w-10 h-10 flex items-center justify-center bg-gray-700 rounded-full hover:bg-primary transition"
+              >
+                <i class="ri-facebook-fill ri-lg"></i>
+              </a>
+              <a
+                href="#"
+                class="w-10 h-10 flex items-center justify-center bg-gray-700 rounded-full hover:bg-primary transition"
+              >
+                <i class="ri-instagram-line ri-lg"></i>
+              </a>
+              <a
+                href="#"
+                class="w-10 h-10 flex items-center justify-center bg-gray-700 rounded-full hover:bg-primary transition"
+              >
+                <i class="ri-twitter-x-line ri-lg"></i>
+              </a>
+              <a
+                href="#"
+                class="w-10 h-10 flex items-center justify-center bg-gray-700 rounded-full hover:bg-primary transition"
+              >
+                <i class="ri-pinterest-line ri-lg"></i>
+              </a>
+            </div>
+          </div>
+          <div>
+            <h4 class="text-lg font-semibold mb-4">Shop</h4>
+            <ul class="space-y-2">
+              <li>
+                <a href="#" class="text-gray-300 hover:text-white transition"
+                  >All Products</a
+                >
+              </li>
+              <li>
+                <a href="#" class="text-gray-300 hover:text-white transition"
+                  >Crew Neck Sweaters</a
+                >
+              </li>
+              <li>
+                <a href="#" class="text-gray-300 hover:text-white transition"
+                  >V-Neck Sweaters</a
+                >
+              </li>
+              <li>
+                <a href="#" class="text-gray-300 hover:text-white transition"
+                  >Quarter-Zip Sweaters</a
+                >
+              </li>
+              <li>
+                <a href="#" class="text-gray-300 hover:text-white transition"
+                  >Cardigans</a
+                >
+              </li>
+              <li>
+                <a href="#" class="text-gray-300 hover:text-white transition"
+                  >New Arrivals</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="text-lg font-semibold mb-4">Customer Service</h4>
+            <ul class="space-y-2">
+              <li>
+                <a href="#" class="text-gray-300 hover:text-white transition"
+                  >Contact Us on 256772531529</a
+                >
+              </li>
+              <li>
+                <a href="#" class="text-gray-300 hover:text-white transition"
+                  >FAQs</a
+                >
+              </li>
+              <li>
+                <a href="#" class="text-gray-300 hover:text-white transition"
+                  >Size Guide</a
+                >
+              </li>
+              <li>
+                <a href="#" class="text-gray-300 hover:text-white transition"
+                  >Care Instructions</a
+                >
+              </li>
+              <li>
+                <a href="#" class="text-gray-300 hover:text-white transition"
+                  >Track Order Mukono</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="text-lg font-semibold mb-4">Contact</h4>
+            <ul class="space-y-2">
+              <li class="flex items-start">
+                <i class="ri-map-pin-line ri-lg mr-2 mt-1"></i>
+                <span class="text-gray-300"
+                  >Mukono Seeta City,</span
+                >
+              </li>
+              <li class="flex items-center">
+                <i class="ri-phone-line ri-lg mr-2"></i>
+                <span class="text-gray-300">256772531529</span>
+              </li>
+              <li class="flex items-center">
+                <i class="ri-mail-line ri-lg mr-2"></i>
+                <span class="text-gray-300">kenjin@Embroidery.com</span>
+              </li>
+              <li class="flex items-center">
+                <i class="ri-time-line ri-lg mr-2"></i>
+                <span class="text-gray-300">Mon-Mon: 9AM-5PM East Africa</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="border-t border-gray-700 pt-8">
+          <div class="flex flex-col md:flex-row justify-between items-center">
+            <p class="text-gray-400 text-sm mb-4 md:mb-0">
+              Abeyabex.web.designer.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+              <a
+                href="#"
+                class="text-gray-400 text-sm hover:text-white transition"
+                >© 2025 kenjin Embroidery Sweaters. All rights reserved.</a
+                >
+              <a
+                href="#"
+                class="text-gray-400 text-sm hover:text-white transition"
+                >Privacy Policy</a
+              >
+              <a
+                href="#"
+                class="text-gray-400 text-sm hover:text-white transition"
+                >Terms of Service</a
+              >
+              <a
+                href="#"
+                class="text-gray-400 text-sm hover:text-white transition"
+                >Accessibility</a
+              >
+              <div class="flex items-center space-x-2">
+                <i class="ri-visa-line ri-lg text-gray-400"></i>
+                <i class="ri-mastercard-line ri-lg text-gray-400"></i>
+                <i class="ri-paypal-line ri-lg text-gray-400"></i>
+                <i class="ri-apple-line ri-lg text-gray-400"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        // Engraving input handling
+        const nameEngravingCheckbox = document.getElementById("nameEngraving");
+        const numberEngravingCheckbox = document.getElementById("numberEngraving");
+        const nameEngravingInput = document.getElementById("nameEngravingInput");
+        const numberEngravingInput = document.getElementById("numberEngravingInput");
+        if (nameEngravingCheckbox && nameEngravingInput) {
+          nameEngravingCheckbox.addEventListener("change", function () {
+            nameEngravingInput.disabled = !this.checked;
+            if (!this.checked) nameEngravingInput.value = "";
+          });
+        }
+        if (numberEngravingCheckbox && numberEngravingInput) {
+          numberEngravingCheckbox.addEventListener("change", function () {
+            numberEngravingInput.disabled = !this.checked;
+            if (!this.checked) numberEngravingInput.value = "";
+          });
+        }
+        // Sort dropdown
+        const sortButton = document.getElementById("sortButton");
+        const sortDropdown = document.getElementById("sortDropdown");
+        if (sortButton && sortDropdown) {
+          sortButton.addEventListener("click", function () {
+            sortDropdown.classList.toggle("hidden");
+          });
+          document.addEventListener("click", function (event) {
+            if (
+              !sortButton.contains(event.target) &&
+              !sortDropdown.contains(event.target)
+            ) {
+              sortDropdown.classList.add("hidden");
+            }
+          });
+        }
+        // Filter dropdown
+        const filterButton = document.getElementById("filterButton");
+        const filterDropdown = document.getElementById("filterDropdown");
+        if (filterButton && filterDropdown) {
+          filterButton.addEventListener("click", function () {
+            filterDropdown.classList.toggle("hidden");
+          });
+          document.addEventListener("click", function (event) {
+            if (
+              !filterButton.contains(event.target) &&
+              !filterDropdown.contains(event.target)
+            ) {
+              filterDropdown.classList.add("hidden");
+            }
+          });
+        }
+        // Color selection
+        const colorOptions = document.querySelectorAll(".color-option");
+        const colorText =
+          document.querySelector(".color-option").nextElementSibling
+            .nextElementSibling;]
+        colorOptions.forEach((option) => {
+          option.addEventListener("click", function () {
+            colorOptions.forEach((opt) => opt.classList.remove("selected"));
+            this.classList.add("selected");
+            if (colorText) {
+              colorText.textContent = "Selected: " + this.getAttribute("data-color");
+            }
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
